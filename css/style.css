@@ -56,7 +56,8 @@ a { text-decoration: none; }
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(216, 195, 165, 0.10),
               inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-.header.nav-hidden { transform: translateY(calc(-100% - 32px)); }
+/* Menu flutuante sempre visível: sem esconder ao rolar (antes: .header.nav-hidden) */
+.header.nav-hidden { transform: none; }
 .nav-container { max-width: none; margin: 0; padding: 9px 12px 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .monogram {
   display: grid; place-items: center; width: 40px; height: 40px;
@@ -373,20 +374,22 @@ main h1:not(.title-3d){background:linear-gradient(180deg,#fff 30%,#d8c3a5 85%);-
   .steps { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .all-grid { grid-template-columns: repeat(3, 1fr); }
   .cta { grid-template-columns: 1fr; }
-  /* nav vira dropdown arredondado dentro do dock */
+  /* abas sempre visíveis: segunda linha do dock flutuante, com rolagem horizontal */
+  .header { border-radius: 22px; }
+  .nav-container { flex-wrap: wrap; }
   .nav-menu {
-    display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0;
-    background: rgba(13, 13, 20, 0.96);
-    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-    flex-direction: column; padding: 14px; gap: 3px;
-    border: 1px solid var(--line); border-radius: 26px;
-    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
+    display: flex; position: static; order: 3; flex: 0 0 100%;
+    flex-direction: row; flex-wrap: nowrap; overflow-x: auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    background: transparent; padding: 4px 2px 8px; gap: 3px;
+    border: none; border-radius: 0; box-shadow: none;
   }
-  .nav-menu.active { display: flex; animation: menu-pop .25s cubic-bezier(.4, 0, .2, 1); }
-  .nav-menu a { padding: 13px 16px; border-bottom: 1px solid var(--line); border-radius: 14px; font-size: .8rem; }
+  .nav-menu::-webkit-scrollbar { display: none; }
+  .nav-menu.active { display: flex; animation: none; }
+  .nav-menu a { padding: 9px 12px; border-bottom: none; border-radius: 999px; font-size: .74rem; }
   .nav-menu a:last-child { border-bottom: none; }
   .nav-menu a.active { border-bottom-color: transparent; box-shadow: none; }
-  .menu-toggle { display: grid; }
+  .menu-toggle { display: none; }
   .talk-btn { display: none; }
 }
 @media (max-width: 720px) {
