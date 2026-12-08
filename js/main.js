@@ -56,11 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const headerState = () => {
             const y = window.scrollY;
             header.classList.toggle('scrolled', y > 24);
-            const open = navMenu && navMenu.classList.contains('active');
-            if (!open) {
-                if (y > lastY + 6 && y > 320) header.classList.add('nav-hidden');
-                else if (y < lastY - 6 || y < 160) header.classList.remove('nav-hidden');
-            }
+            /* menu flutuante sempre visível: nunca esconder ao rolar */
+            header.classList.remove('nav-hidden');
             lastY = y;
         };
         window.addEventListener('scroll', headerState, { passive: true });
