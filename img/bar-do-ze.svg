@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Bar do Zé — chope dourado com colarinho cremoso, identidade em verde profundo e dourado">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e2e1f"/>
+      <stop offset=".55" stop-color="#123a28"/>
+      <stop offset="1" stop-color="#07170f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a227"/>
+      <stop offset="1" stop-color="#f2c94c"/>
+    </linearGradient>
+    <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c453"/>
+      <stop offset=".55" stop-color="#e8a020"/>
+      <stop offset="1" stop-color="#b96f0e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".68" cy=".5" r=".55">
+      <stop offset="0" stop-color="#f2c94c" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#f2c94c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="820" cy="440" rx="520" ry="300" fill="url(#glow)"/>
+  <!-- hop leaves, left -->
+  <g fill="#1d5c38" opacity=".9">
+    <path d="M60 700 Q20 560 120 470 Q200 540 150 660 Q110 720 60 700Z"/>
+    <path d="M150 740 Q130 600 240 530 Q300 620 240 720 Q190 770 150 740Z"/>
+    <path d="M40 560 Q60 440 160 400 Q210 480 140 560 Q80 600 40 560Z"/>
+  </g>
+  <g fill="#2a7a4b" opacity=".8">
+    <path d="M90 640 Q80 540 160 480 Q220 540 170 630 Q120 680 90 640Z"/>
+  </g>
+  <!-- wooden bar -->
+  <rect x="0" y="640" width="1200" height="160" fill="#241608"/>
+  <rect x="0" y="640" width="1200" height="10" fill="#3a2410"/>
+  <g stroke="#4a3016" stroke-width="3" opacity=".7">
+    <line x1="0" y1="700" x2="1200" y2="700"/>
+    <line x1="0" y1="750" x2="1200" y2="750"/>
+  </g>
+  <!-- beer glass -->
+  <g>
+    <ellipse cx="820" cy="660" rx="190" ry="20" fill="#000000" opacity=".55"/>
+    <path d="M700 260 L700 560 Q700 620 820 620 Q940 620 940 560 L940 260 Z" fill="url(#beer)" stroke="#fdf6e0" stroke-width="4"/>
+    <path d="M940 330 Q1030 330 1030 400 Q1030 470 940 470" fill="none" stroke="#fdf6e0" stroke-width="14"/>
+    <path d="M730 300 L730 580 Q730 590 820 590 Q910 590 910 580 L910 300 Z" fill="#ffffff" opacity=".14"/>
+    <g fill="#fdf6e0">
+      <circle cx="720" cy="250" r="46"/>
+      <circle cx="780" cy="225" r="56"/>
+      <circle cx="850" cy="240" r="52"/>
+      <circle cx="910" cy="255" r="40"/>
+    </g>
+    <rect x="700" y="250" width="240" height="26" rx="13" fill="#fdf6e0"/>
+    <g fill="#fff3c4" opacity=".8">
+      <circle cx="770" cy="420" r="10"/>
+      <circle cx="830" cy="480" r="8"/>
+      <circle cx="790" cy="540" r="12"/>
+      <circle cx="860" cy="360" r="7"/>
+    </g>
+    <text x="820" y="470" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#fdf6e0" letter-spacing="2">ZÉ</text>
+  </g>
+  <!-- title -->
+  <text x="80" y="200" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" fill="#f5ead0" letter-spacing="4">BAR DO</text>
+  <text x="76" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="150" font-weight="700" fill="url(#gold)" letter-spacing="2">ZÉ</text>
+  <text x="84" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-style="italic" fill="#e8dcc0" letter-spacing="2">Cervejaria Artesanal &amp; Boteco</text>
+  <g font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0e2e1f">
+    <rect x="80" y="430" width="420" height="52" rx="26" fill="#f2c94c"/>
+    <text x="290" y="465" text-anchor="middle">4 CERVEJAS DA CASA · WHATSAPP</text>
+  </g>
+  <text x="84" y="540" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#c9d6c9">CHOPE A −2 °C · HAPPY HOUR · DESDE 1998</text>
+  <text x="1120" y="752" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#c9d6c9">VILA MADALENA · SÃO PAULO</text>
+</svg>
