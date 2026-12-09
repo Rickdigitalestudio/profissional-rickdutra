@@ -221,4 +221,4 @@ clinica-vida-sa/
 - **Portfólio:** https://rickdigitalestudio.github.io/profissional-rickdutra/
 - **Referência visual:** *Physiotherapy Clinic Website Design — HK Digital*
 - **Método:** engenharia reversa de landing page (Master Prompt 11)
-- **Publicado em:** 09/12/2026 — 19º projeto do portfólio
+- **Publicado em:** 09/12/2026 — 20º projeto do portfólio
