@@ -1,0 +1,12 @@
+// Academia Força Total — service worker simples (cache da página)
+const CACHE = 'forca-total-v1';
+const URLS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(URLS)).catch(() => {}));
+  self.skipWaiting();
+});
+self.addEventListener('fetch', (e) => {
+  e.respondWith(
+    caches.match(e.request).then((r) => r || fetch(e.request).catch(() => caches.match('./index.html')))
+  );
+});
