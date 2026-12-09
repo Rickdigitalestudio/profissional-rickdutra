@@ -84,6 +84,28 @@ Feito por **Estúdio Rick Digital** — *Sites que Vendem*.
 > Preços em real (BRL), conferidos com a referência. Frete grátis em
 > pedidos a partir de R$ 75,00.
 
+## 📱 Aplicativo para celular (PWA)
+
+A padaria também tem aplicativo para celular, instalável na tela
+inicial — sem loja de aplicativos, sem APK:
+
+🔗 **App:** https://rickdigitalestudio.github.io/profissional-rickdutra/padaria-pao-quente/app/
+
+- **Cardápio leve para o celular:** os mesmos 9 produtos com fotos,
+  busca e filtro por categoria (Bolos, Pães, Doces) — sem o 3D pesado,
+  para abrir rápido até com internet fraca
+- **Sacola no app:** quantidades, frete grátis a partir de R$ 75 e
+  pedido montado no WhatsApp; a sacola fica salva no celular
+- **Fornada ao vivo:** contagem regressiva para a próxima fornada
+- **Instalável:** no Android, “Instalar app” no menu do navegador;
+  no iPhone, Compartilhar → “Adicionar à Tela de Início”. Funciona
+  em tela cheia, com ícone próprio
+- **Offline:** o app shell fica em cache pelo service worker
+  (`sw.js`); o site com a vitrine 3D continua no link dentro do app
+
+Arquivos: `app/index.html`, `app/manifest.webmanifest`, `app/sw.js` e
+`app/icon.svg`.
+
 ## 🧱 Tecnologias
 
 | Camada | Tecnologia |
