@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bar do Zé — App</title>
+<meta name="description" content="App do Bar do Zé: cervejas artesanais, cardápio, pedido pelo WhatsApp, happy hour, agenda e reserva de mesa.">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bar do Zé">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon-192.svg">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<style>
+:root{--green:#0b3d2e;--green2:#0e4d38;--green3:#14604a;--gold:#d4a017;--gold2:#e8c15a;--cream:#f7f0dd;--paper:#fffdf4;--ink:#1c1712;--muted:#6f6252;--red:#b3402e;--radius:18px;--shadow:0 10px 30px rgba(0,0,0,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--green);color:var(--ink);-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.script{font-family:"Snell Roundhand","Segoe Script",cursive;font-style:italic}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,#082e23,#0b3d2e);color:var(--cream);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--gold)}
+.logo{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.topbar h1{font-family:Georgia,serif;font-size:21px;letter-spacing:.5px;line-height:1}
+.topbar small{display:block;font-size:11px;color:var(--gold2);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.badge{margin-left:auto;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#123f31;color:#9be3b8;border:1px solid #2c6b4f;white-space:nowrap}
+.badge.closed{background:#3d1712;color:#ffb199;border-color:#7a2d20}
+.install-btn{display:none;margin-left:8px;background:var(--gold);color:#241a05;font-weight:800;font-size:12px;padding:8px 10px;border-radius:999px}
+/* ---------- screens ---------- */
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}html{scroll-behavior:auto}}
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#175c43 0%,#0b3d2e 55%,#07231b 100%);color:var(--cream);text-align:center;padding:34px 20px 26px;position:relative;overflow:hidden}
+.hero .glass{font-size:64px;line-height:1;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero h2{font-family:Georgia,serif;font-size:30px;margin:12px 0 4px}
+.hero h2 em{color:var(--gold2)}
+.hero p{color:#d8cdb4;font-size:14px;max-width:340px;margin:0 auto}
+.hero .cta-row{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#241a05;font-weight:800;padding:13px 20px;border-radius:999px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid #7fae97;box-shadow:none}
+.btn.green{background:var(--green2);color:#fff}
+.btn.block{width:100%}
+.stats{display:flex;gap:10px;padding:16px;max-width:560px;margin:0 auto}
+.stat{flex:1;background:var(--paper);border-radius:var(--radius);padding:14px 6px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:Georgia,serif;font-size:22px;color:var(--green)}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+/* ---------- sections ---------- */
+.section{padding:20px 16px 8px;max-width:640px;margin:0 auto}
+.section h3{font-family:Georgia,serif;font-size:22px;color:var(--cream);margin-bottom:2px}
+.section h3.dark{color:var(--green)}
+.section .sub{color:#c9bfa6;font-size:13px;margin-bottom:14px}
+.section .sub.dark{color:var(--muted)}
+.card{background:var(--paper);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h4{font-family:Georgia,serif;font-size:18px;color:var(--green)}
+.card p{font-size:14px;color:#4c4234;line-height:1.55;margin-top:4px}
+/* happy hour */
+.hh{background:linear-gradient(135deg,#123f31,#0b3d2e);color:var(--cream);border:1px solid #2c6b4f;text-align:center}
+.hh .big{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px;color:var(--gold2);margin:8px 0 2px}
+.hh p{font-size:13px;color:#d8cdb4}
+/* beers */
+.beer-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.beer-tabs::-webkit-scrollbar{display:none}
+.beer-tab{flex:0 0 auto;padding:10px 14px;border-radius:999px;background:#e9dfc6;color:#4c4234;font-weight:700;font-size:13px;border:2px solid transparent}
+.beer-tab.active{background:var(--green);color:var(--cream);border-color:var(--gold)}
+.beer-glass{display:flex;gap:14px;align-items:center;margin-top:6px}
+.glass-svg{width:84px;height:110px;flex:0 0 84px}
+.meter{margin:8px 0}
+.meter label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
+.meter .track{height:8px;background:#e9dfc6;border-radius:99px;overflow:hidden;margin-top:3px}
+.meter .fill{height:100%;background:linear-gradient(90deg,var(--gold),#f0cd6a);border-radius:99px;transition:width .5s ease}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{font-family:Georgia,serif;font-size:26px;color:var(--green);font-weight:700}
+.price small{font-size:13px;color:var(--muted);font-family:system-ui,sans-serif}
+/* menu */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:#e9dfc6;font-weight:700;font-size:13px;color:#4c4234}
+.chip.active{background:var(--gold);color:#241a05}
+.search{width:100%;padding:13px 16px;border-radius:999px;border:2px solid #e0d3b3;background:#fff;font-size:15px;margin-bottom:12px;outline:none}
+.search:focus{border-color:var(--gold)}
+.item{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid #efe6cf}
+.item:last-child{border-bottom:0}
+.item .info{flex:1}
+.item .info b{font-size:15px}
+.item .info p{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.item .price2{font-weight:800;color:var(--green);white-space:nowrap}
+.add-btn{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:var(--green);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center}
+.add-btn:active{transform:scale(.9)}
+.empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:14px}
+/* order */
+.qty{display:inline-flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:50%;background:#e9dfc6;font-weight:800;font-size:16px}
+.qty b{min-width:18px;text-align:center}
+.totals{font-size:15px;line-height:2}
+.totals .row{display:flex;justify-content:space-between}
+.totals .row.total{font-weight:800;font-size:18px;color:var(--green);border-top:2px dashed #d8cdb4;padding-top:8px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px}
+.switch input{width:20px;height:20px;accent-color:var(--green)}
+/* agenda */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;width:52px;padding:10px 0;text-align:center;border-radius:14px;background:#e9dfc6;font-size:12px;font-weight:700;color:#4c4234}
+.day.active{background:var(--green);color:var(--cream)}
+.day.today{outline:2px solid var(--gold);outline-offset:-2px}
+/* form */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--green);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:2px solid #e0d3b3;border-radius:12px;background:#fff;font-size:15px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field .err{color:var(--red);font-size:12px;margin-top:4px;display:none}
+/* info */
+.info-line{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #efe6cf;font-size:14px;line-height:1.5}
+.info-line:last-child{border-bottom:0}
+.info-line b{color:var(--green)}
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,61,46,.97);backdrop-filter:blur(8px);border-top:2px solid var(--gold);display:flex;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#9fc4b1;font-size:11px;font-weight:700;padding:6px 0;position:relative}
+.nav-item .ico{font-size:21px}
+.nav-item.active{color:var(--gold2)}
+.nav-badge{position:absolute;top:0;right:calc(50% - 22px);background:var(--gold);color:#241a05;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1c1712;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.install-card{display:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo" aria-hidden="true">🍺</div>
+  <div><h1>Bar do Zé</h1><small>Cervejaria artesanal</small></div>
+  <span class="badge" id="openBadge">…</span>
+  <button class="install-btn" id="installBtn">⬇ Instalar</button>
+</header>
+
+<main>
+  <!-- INÍCIO -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="glass" aria-hidden="true">🍺</div>
+      <h2>Chope gelado,<br><em>petisco de respeito.</em></h2>
+      <p>Cerveja artesanal feita na casa, torneiras sempre a −2&nbsp;°C — desde 1998, o boteco da Vila Madalena.</p>
+      <div class="cta-row">
+        <button class="btn" onclick="go('beers')">🍺 Ver cervejas</button>
+        <button class="btn ghost" onclick="go('menu')">Cardápio</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>27</b><span>anos de boteco</span></div>
+      <div class="stat"><b>12</b><span>torneiras</span></div>
+      <div class="stat"><b>48</b><span>itens</span></div>
+    </div>
+    <div class="section">
+      <h3>🕔 Happy hour</h3>
+      <p class="sub">Segunda a sexta, das 17h às 20h</p>
+      <div class="card hh">
+        <div style="font-size:15px;font-weight:700">Pediu um chope, o segundo é por conta da casa</div>
+        <div class="big" id="hhCountdown">--:--:--</div>
+        <p id="hhStatus">Calculando…</p>
+      </div>
+      <h3 style="margin-top:18px">📍 O bar</h3>
+      <p class="sub">Rua Girassol, 123 — Vila Madalena, São Paulo/SP</p>
+      <div class="card">
+        <div class="info-line"><span>🕐</span><span><b>Seg a qui</b> 16h–0h · <b>sex e sáb</b> 12h–2h · <b>dom</b> 12h–22h<br><span style="color:var(--muted)">Cozinha fecha 1h antes do bar.</span></span></div>
+        <div class="info-line"><span>📞</span><span><b>WhatsApp</b> <a href="https://wa.me/5511989426415">(11) 98942-6415</a></span></div>
+        <div class="info-line"><span>✉️</span><span><b>E-mail</b> contato@bardoze.com.br</span></div>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <a class="btn green" style="flex:1;text-decoration:none" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Girassol+123+Vila+Madalena+S%C3%A3o+Paulo" target="_blank" rel="noopener">🗺️ Como chegar</a>
+          <a class="btn" style="flex:1;text-decoration:none" href="https://wa.me/5511989426415?text=Oi%2C%20Bar%20do%20Z%C3%A9!%20Vim%20pelo%20app." target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="card install-card" id="iosInstallCard">
+        <h4>📲 Instalar o app no iPhone</h4>
+        <p>Toque em <b>Compartilhar</b> (quadrado com seta) no Safari e depois em <b>“Adicionar à Tela de Início”</b>. No Android, use o botão <b>Instalar</b> no topo.</p>
+      </div>
+      <p style="text-align:center;color:#9db8a9;font-size:12px;padding:8px 0 16px">Beba com moderação. Proibida a venda para menores de 18 anos.</p>
+    </div>
+  </section>
+
+  <!-- CERVEJAS -->
+  <section class="screen" id="screen-beers">
+    <div class="section">
+      <h3>🍺 Cervejas da casa</h3>
+      <p class="sub">4 receitas autorais — toque num estilo para ver a ficha</p>
+      <div class="beer-tabs" id="beerTabs" role="tablist"></div>
+      <div class="card" id="beerCard"></div>
+      <div class="card">
+        <h4>Do grão ao copo</h4>
+        <p>1️⃣ Moagem &amp; mostura · 2️⃣ Fervura &amp; lúpulo · 3️⃣ Fermentação lenta · 4️⃣ Direto pra torneira, a −2&nbsp;°C.</p>
+        <p style="margin-top:8px"><b style="color:var(--green)">Por que o chope do Zé é diferente:</b> malte selecionado, lúpulo fresco, água tratada, fermentação lenta e serviço a −2&nbsp;°C.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section class="screen" id="screen-menu">
+    <div class="section">
+      <h3 class="dark" style="color:var(--cream)">🍖 Cardápio do Zé</h3>
+      <p class="sub">Monte o pedido e envie pelo WhatsApp</p>
+      <input class="search" id="searchInput" type="search" placeholder="🔍 Buscar no cardápio…" oninput="renderMenu()">
+      <div class="chips" id="catChips"></div>
+      <div class="card" id="menuList"></div>
+    </div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section class="screen" id="screen-order">
+    <div class="section">
+      <h3>🧾 Seu pedido</h3>
+      <p class="sub">Confira a comanda e envie pelo WhatsApp</p>
+      <div class="card" id="orderList"></div>
+      <div class="card" id="orderTotals"></div>
+      <button class="btn block" style="margin-bottom:10px" onclick="sendOrder()">💬 Enviar pedido pelo WhatsApp</button>
+      <button class="btn ghost block" style="color:var(--cream);border-color:#7fae97" onclick="copyOrder()">📋 Copiar pedido</button>
+      <button class="btn ghost block" style="color:#ffb199;border-color:#7a2d20;margin-top:10px" onclick="clearOrder()">🗑️ Limpar comanda</button>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section class="screen" id="screen-book">
+    <div class="section">
+      <h3>📅 Reserve sua mesa</h3>
+      <p class="sub">Preencha e a reserva chega pronta no WhatsApp do bar</p>
+      <div class="card">
+        <div class="field"><label for="fName">Seu nome *</label><input id="fName" placeholder="Ex.: Maria Silva"><div class="err" id="eName">Informe seu nome.</div></div>
+        <div class="field"><label for="fDate">Data *</label><input id="fDate" type="date"><div class="err" id="eDate">Escolha uma data.</div></div>
+        <div class="field"><label for="fTime">Horário *</label><select id="fTime"><option value="">Escolha…</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select><div class="err" id="eTime">Escolha um horário.</div></div>
+        <div class="field"><label for="fPeople">Pessoas *</label><select id="fPeople"><option value="">Quantas pessoas?</option><option>1 pessoa</option><option>2 pessoas</option><option>3 pessoas</option><option>4 pessoas</option><option>5 pessoas</option><option>6 pessoas</option><option>8 pessoas</option><option>10 pessoas</option><option>Mais de 10</option><option>Mais de 20 (falar com o bar)</option></select><div class="err" id="ePeople">Informe o número de pessoas.</div></div>
+        <div class="field"><label for="fPhone">Seu WhatsApp</label><input id="fPhone" type="tel" placeholder="(11) 9 9999-9999"></div>
+        <div class="field"><label for="fNotes">Observações</label><textarea id="fNotes" rows="2" placeholder="Aniversário, mesa na calçada, cadeirinha…"></textarea></div>
+        <button class="btn block" onclick="sendBooking()">✅ Confirmar reserva pelo WhatsApp</button>
+      </div>
+      <h3 style="margin-top:18px">📅 Agenda da semana</h3>
+      <p class="sub">Todo dia tem um motivo — o dia de hoje já vem marcado</p>
+      <div class="days" id="dayTabs"></div>
+      <div class="card" id="agendaCard"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="Navegação do app">
+  <button class="nav-item active" data-screen="home" onclick="go('home')"><span class="ico">🏠</span>Início</button>
+  <button class="nav-item" data-screen="beers" onclick="go('beers')"><span class="ico">🍺</span>Cervejas</button>
+  <button class="nav-item" data-screen="menu" onclick="go('menu')"><span class="ico">🍖</span>Cardápio</button>
+  <button class="nav-item" data-screen="order" onclick="go('order')"><span class="ico">🧾</span>Pedido<span class="nav-badge" id="orderBadge" style="display:none">0</span></button>
+  <button class="nav-item" data-screen="book" onclick="go('book')"><span class="ico">📅</span>Reserva</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = "5511989426415";
+const BEERS = [
+  {name:"Zé Pilsen", style:"Pilsen", abv:4.8, ibu:22, price:14, color:"#f2b705", desc:"A queridinha da casa, primeira receita do Zé, de 1998. Leve, dourada e refrescante.", pair:"Torresmo crocante e pastel de feira."},
+  {name:"Zé IPA da Vila", style:"American IPA", abv:6.2, ibu:65, price:19, color:"#e07b00", desc:"Lúpulos americanos, maracujá e pinho. Amarga na medida, aromática e marcante.", pair:"Costelinha barbecue e queijo coalho na brasa."},
+  {name:"Zé Weiss da Rita", style:"Weissbier", abv:5.4, ibu:14, price:17, color:"#f6d47c", desc:"Trigo, banana e cravo — receita da Dona Rita. Turva, cremosa e fácil de beber.", pair:"Linguiça artesanal e bolinho de bacalhau."},
+  {name:"Zé Stout Café", style:"Dry Stout c/ café", abv:5.8, ibu:38, price:18, color:"#3b2416", desc:"Escura e seca, com café especial. Torra, chocolate e final seco.", pair:"Pudim de leite da casa e queijos curados."}
+];
+const MENU = [
+  {cat:"Chopes", name:"Zé Pilsen — 473 ml", desc:"Pilsen da casa, 4,8% ABV", price:14},
+  {cat:"Chopes", name:"Zé IPA da Vila — 473 ml", desc:"American IPA, 6,2% ABV", price:19},
+  {cat:"Chopes", name:"Zé Weiss da Rita — 473 ml", desc:"Weissbier, 5,4% ABV", price:17},
+  {cat:"Chopes", name:"Zé Stout Café — 473 ml", desc:"Dry Stout com café, 5,8% ABV", price:18},
+  {cat:"Chopes", name:"Régua de degustação", desc:"4 chopes de 150 ml, um de cada estilo", price:32},
+  {cat:"Chopes", name:"Torre de chope 3L", desc:"Para a mesa inteira brindar junto", price:79},
+  {cat:"Petiscos", name:"Torresmo crocante", desc:"Com limão e pimenta biquinho", price:32},
+  {cat:"Petiscos", name:"Coxinha da Dona Rita", desc:"Frango com catupiry, 6 unidades", price:24},
+  {cat:"Petiscos", name:"Pastel de feira", desc:"Queijo ou carne, 4 unidades", price:28},
+  {cat:"Petiscos", name:"Bolinho de bacalhau", desc:"Com aioli da casa, 6 unidades", price:36},
+  {cat:"Petiscos", name:"Queijo coalho na brasa", desc:"Com melado de cana", price:29},
+  {cat:"Petiscos", name:"Batata rústica", desc:"Com páprica e maionese da casa", price:26},
+  {cat:"Pratos", name:"Feijoada completa de sábado", desc:"Só aos sábados, serve 2 pessoas", price:54},
+  {cat:"Pratos", name:"Costelinha barbecue", desc:"Com batata rústica e coleslaw", price:58},
+  {cat:"Pratos", name:"Escondidinho de carne seca", desc:"Com mandioca e queijo gratinado", price:46},
+  {cat:"Pratos", name:"Sanduíche de pernil", desc:"Pernil assado, vinagrete e pão francês", price:34},
+  {cat:"Pratos", name:"Tábua do Zé para 4 pessoas", desc:"Petiscos variados da casa", price:89},
+  {cat:"Drinks", name:"Caipirinha de limão cravo", desc:"Cachaça, limão cravo e açúcar", price:22},
+  {cat:"Drinks", name:"Caipiroska de maracujá", desc:"Vodca e maracujá fresco", price:26},
+  {cat:"Drinks", name:"Gin tônica botânica", desc:"Gin, tônica e especiarias", price:32},
+  {cat:"Drinks", name:"Rabo de galo", desc:"Cachaça, vermute e bitter", price:24},
+  {cat:"Sem álcool", name:"Chope zero", desc:"Sem álcool, 473 ml", price:12},
+  {cat:"Sem álcool", name:"Suco natural", desc:"Laranja, limão ou maracujá", price:13},
+  {cat:"Sem álcool", name:"Refrigerante", desc:"Lata 350 ml", price:8},
+  {cat:"Sem álcool", name:"Água", desc:"Com ou sem gás, 500 ml", price:6}
+];
+const AGENDA = [
+  {day:"Segunda", ev:"Segunda do Futebol", desc:"Jogo na TV, chope gelado e torresmo na mesa."},
+  {day:"Terça", ev:"Terça da Brassagem Aberta", desc:"Veja a cerveja nascendo e prove direto do tanque."},
+  {day:"Quarta", ev:"Quarta do Karaokê", desc:"Microfone aberto a partir das 20h. Coragem é por sua conta."},
+  {day:"Quinta", ev:"Quinta do Vinil & IPA", desc:"Discos antigos, IPA fresca e conversa boa."},
+  {day:"Sexta", ev:"Sexta de Samba & Pastel", desc:"Roda de samba e pastel saindo da fritadeira."},
+  {day:"Sábado", ev:"Sábado de Feijoada", desc:"Feijoada completa a partir do meio-dia."},
+  {day:"Domingo", ev:"Domingo em Família", desc:"Almoço em família, mesa grande e sem pressa."}
+];
+const CATS = ["Todos","Chopes","Petiscos","Pratos","Drinks","Sem álcool"];
+let cat = "Todos", beerIdx = 0, dayIdx = (new Date().getDay()+6)%7;
+let order = {};
+try { order = JSON.parse(localStorage.getItem("bardoze-order")||"{}"); } catch(e){ order = {}; }
+const BRL = v => "R$ " + v.toFixed(2).replace(".",",");
+function saveOrder(){ try{ localStorage.setItem("bardoze-order", JSON.stringify(order)); }catch(e){} updateBadge(); }
+function orderCount(){ return Object.values(order).reduce((a,b)=>a+b,0); }
+function orderSubtotal(){ return Object.entries(order).reduce((s,[n,q])=>{ const it=MENU.find(m=>m.name===n); return s + (it?it.price*q:0); },0); }
+function updateBadge(){ const b=document.getElementById("orderBadge"); const n=orderCount(); b.style.display = n? "grid":"none"; b.textContent=n; }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+function go(screen){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("screen-"+screen).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active", n.dataset.screen===screen));
+  window.scrollTo({top:0});
+  if(screen==="order") renderOrder();
+  if(screen==="menu") renderMenu();
+}
+/* ---- cervejas ---- */
+function renderBeers(){
+  document.getElementById("beerTabs").innerHTML = BEERS.map((b,i)=>
+    `<button class="beer-tab${i===beerIdx?" active":""}" onclick="beerIdx=${i};renderBeers()">${b.name}</button>`).join("");
+  const b = BEERS[beerIdx];
+  document.getElementById("beerCard").innerHTML = `
+    <div class="beer-glass">
+      <svg class="glass-svg" viewBox="0 0 84 110" aria-label="Copo de chope ${b.name}">
+        <path d="M14 8h56l-6 84a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7L14 8z" fill="${b.color}" stroke="#8a6d1f" stroke-width="2"/>
+        <path d="M70 22h8a6 6 0 0 1 0 26h-9" fill="none" stroke="#8a6d1f" stroke-width="3"/>
+        <ellipse cx="42" cy="10" rx="30" ry="8" fill="#fff8e6"/>
+        <circle cx="34" cy="40" r="4" fill="#ffffff55"/><circle cx="50" cy="60" r="3" fill="#ffffff55"/><circle cx="40" cy="78" r="2.5" fill="#ffffff55"/>
+      </svg>
+      <div><h4>${b.name}</h4><p style="margin-top:2px"><b>${b.style}</b></p><p>${b.desc}</p><p style="margin-top:6px"><b style="color:var(--green)">Harmoniza com:</b> ${b.pair}</p></div>
+    </div>
+    <div class="meter"><label><span>Teor alcoólico (ABV)</span><span>${b.abv.toFixed(1)}%</span></label><div class="track"><div class="fill" style="width:${b.abv/8*100}%"></div></div></div>
+    <div class="meter"><label><span>Amargor (IBU)</span><span>${b.ibu}</span></label><div class="track"><div class="fill" style="width:${b.ibu/70*100}%"></div></div></div>
+    <div class="price-row"><span class="price">${BRL(b.price)} <small>/ 473 ml</small></span>
+    <button class="btn" onclick="addItem('${b.name} — 473 ml'.replace(/'/g,''))">+ Pedir chope</button></div>`;
+}
+function addItem(name){
+  order[name]=(order[name]||0)+1; saveOrder(); toast("Adicionado: "+name); renderOrder();
+}
+function changeQty(name,delta){
+  order[name]=(order[name]||0)+delta; if(order[name]<=0) delete order[name]; saveOrder(); renderOrder();
+}
+/* ---- cardápio ---- */
+function renderMenu(){
+  document.getElementById("catChips").innerHTML = CATS.map(c=>
+    `<button class="chip${c===cat?" active":""}" onclick="cat='${c}';renderMenu()">${c}</button>`).join("");
+  const q=(document.getElementById("searchInput").value||"").toLowerCase();
+  const list=MENU.filter(m=>(cat==="Todos"||m.cat===cat)&&(!q||(m.name+" "+m.desc).toLowerCase().includes(q)));
+  document.getElementById("menuList").innerHTML = list.length ? list.map(m=>`
+    <div class="item"><div class="info"><b>${m.name}</b><p>${m.desc}</p></div>
+    <span class="price2">${BRL(m.price)}</span>
+    <button class="add-btn" aria-label="Adicionar ${m.name}" onclick="addItem('${m.name.replace(/'/g,"")}')">+</button></div>`).join("")
+    : `<div class="empty">Nada encontrado por aqui. Tente outra busca. 🔍</div>`;
+}
+/* ---- pedido ---- */
+function renderOrder(){
+  const box=document.getElementById("orderList");
+  const names=Object.keys(order);
+  if(!names.length){ box.innerHTML=`<div class="empty">Seu pedido está vazio.<br>Vá ao <b>Cardápio</b> ou às <b>Cervejas</b> e toque em “+”.</div>`; }
+  else box.innerHTML = names.map(n=>{ const it=MENU.find(m=>m.name===n); const p=it?it.price:0;
+    return `<div class="item"><div class="info"><b>${n}</b><p>${BRL(p)} cada</p></div>
+    <span class="qty"><button onclick="changeQty('${n.replace(/'/g,"")}',-1)" aria-label="Remover um">−</button><b>${order[n]}</b><button onclick="changeQty('${n.replace(/'/g,"")}',1)" aria-label="Adicionar um">+</button></span>
+    <span class="price2">${BRL(p*order[n])}</span></div>`; }).join("");
+  const sub=orderSubtotal();
+  const svc=document.getElementById("svcToggle")?.checked ?? true;
+  const fee=svc? sub*0.10 : 0;
+  document.getElementById("orderTotals").innerHTML = `
+    <label class="switch"><span>Taxa de serviço (10%) — opcional</span><input type="checkbox" id="svcToggle" ${svc?"checked":""} onchange="renderOrder()"></label>
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><span>${BRL(sub)}</span></div>
+      <div class="row"><span>Serviço (10%)</span><span>${BRL(fee)}</span></div>
+      <div class="row total"><span>Total</span><span>${BRL(sub+fee)}</span></div>
+    </div>`;
+}
+function orderText(){
+  const sub=orderSubtotal(); const svc=document.getElementById("svcToggle")?.checked ?? true; const fee=svc?sub*0.10:0;
+  let lines=["🍺 *PEDIDO — BAR DO ZÉ (app)*",""];
+  Object.entries(order).forEach(([n,q])=>{ const it=MENU.find(m=>m.name===n); lines.push(`• ${q}x ${n} — ${BRL((it?it.price:0)*q)}`); });
+  lines.push("",`Subtotal: ${BRL(sub)}`, svc?`Serviço (10%): ${BRL(fee)}`:"Serviço: não incluído",`*Total: ${BRL(sub+fee)}*`,"","Obrigado! 🍺");
+  return lines.join("\n");
+}
+function sendOrder(){
+  if(!Object.keys(order).length){ toast("Seu pedido está vazio."); return; }
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(orderText()),"_blank");
+}
+function copyOrder(){
+  if(!Object.keys(order).length){ toast("Seu pedido está vazio."); return; }
+  const t=orderText().replaceAll("*","");
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast("Pedido copiado!")).catch(()=>toast("Não foi possível copiar."));
+  else toast("Copie o pedido na tela do WhatsApp.");
+}
+function clearOrder(){ order={}; saveOrder(); renderOrder(); toast("Comanda limpa."); }
+/* ---- reserva + agenda ---- */
+function renderAgenda(){
+  document.getElementById("dayTabs").innerHTML = AGENDA.map((a,i)=>
+    `<button class="day${i===dayIdx?" active":""}${i===(new Date().getDay()+6)%7?" today":""}" onclick="dayIdx=${i};renderAgenda()">${a.day.slice(0,3)}<br>${["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"][i]}</button>`).join("");
+  const a=AGENDA[dayIdx];
+  document.getElementById("agendaCard").innerHTML=`<h4>${a.ev}</h4><p>${a.desc}</p><p style="margin-top:8px;color:var(--muted);font-size:13px">${a.day} — Bar do Zé · Rua Girassol, 123, Vila Madalena</p>`;
+}
+function sendBooking(){
+  const name=document.getElementById("fName").value.trim(), date=document.getElementById("fDate").value,
+        time=document.getElementById("fTime").value, people=document.getElementById("fPeople").value,
+        phone=document.getElementById("fPhone").value.trim(), notes=document.getElementById("fNotes").value.trim();
+  let ok=true;
+  const chk=(id,valid)=>{ document.getElementById("e"+id).style.display=valid?"none":"block"; if(!valid) ok=false; };
+  chk("Name",!!name); chk("Date",!!date); chk("Time",!!time); chk("People",!!people);
+  if(!ok){ toast("Faltam campos na reserva."); return; }
+  const d=new Date(date+"T12:00:00");
+  const msg=`📅 *RESERVA — BAR DO ZÉ (app)*\n\nNome: ${name}\nData: ${d.toLocaleDateString("pt-BR")}\nHorário: ${time}\nPessoas: ${people}\nWhatsApp: ${phone||"—"}\nObservações: ${notes||"—"}`;
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+}
+/* ---- aberto/fechado + happy hour ---- */
+function openStatus(){
+  const now=new Date(), d=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+  // seg-qui 16-24, sex-sáb 12-26 (2h), dom 12-22
+  let open=false;
+  if(d>=1&&d<=4) open=h>=16&&h<24;
+  else if(d===5||d===6) open=h>=12||h<2;
+  else open=h>=12&&h<22;
+  if(d===0&&h<2) open=true; // madrugada de sábado p/ domingo
+  return open;
+}
+function tick(){
+  const badge=document.getElementById("openBadge");
+  const open=openStatus();
+  badge.textContent=open?"🟢 Aberto agora":"🔴 Fechado agora";
+  badge.classList.toggle("closed",!open);
+  const now=new Date(), day=now.getDay();
+  const el=document.getElementById("hhCountdown"), st=document.getElementById("hhStatus");
+  const isWeekday=day>=1&&day<=5;
+  const start=new Date(now); start.setHours(17,0,0,0);
+  const end=new Date(now); end.setHours(20,0,0,0);
+  const fmt=ms=>{ const s=Math.max(0,Math.floor(ms/1000)); return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+  if(!isWeekday){ el.textContent="--:--:--"; st.textContent="Happy hour de segunda a sexta, das 17h às 20h."; }
+  else if(now<start){ el.textContent=fmt(start-now); st.textContent="Faltam para o happy hour começar 🍻"; }
+  else if(now<end){ el.textContent=fmt(end-now); st.textContent="Happy hour rolando AGORA — 2º chope por conta da casa! 🍻"; }
+  else { el.textContent="00:00:00"; st.textContent="Happy hour de hoje já acabou — amanhã tem de novo, das 17h às 20h."; }
+}
+/* ---- install / PWA ---- */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById("installBtn").style.display="inline-block"; });
+document.getElementById("installBtn").addEventListener("click",async()=>{
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null;
+  document.getElementById("installBtn").style.display="none";
+});
+if(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.navigator.standalone){
+  document.getElementById("iosInstallCard").style.display="block";
+}
+if("serviceWorker" in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
+/* ---- init ---- */
+renderBeers(); renderMenu(); renderOrder(); renderAgenda(); updateBadge(); tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>

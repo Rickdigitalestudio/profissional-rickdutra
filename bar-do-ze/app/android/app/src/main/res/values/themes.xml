@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BarDoZe" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#0b3d2e</item>
+        <item name="colorPrimaryDark">#07231b</item>
+        <item name="colorAccent">#d4a017</item>
+        <item name="android:windowBackground">#0b3d2e</item>
+    </style>
+</resources>
