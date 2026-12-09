@@ -1,0 +1,5 @@
+build/
+*.apk
+debug.keystore
+res/mipmap-*/ic_launcher*.png
+assets/www/
