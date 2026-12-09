@@ -1,0 +1,21 @@
+{
+  "name": "Auto Center Veloz",
+  "short_name": "Veloz",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#05060A",
+  "theme_color": "#e8290b",
+  "description": "Auto Center Veloz \u2014 centro automotivo premium em S\u00e3o Paulo. Simulador de or\u00e7amento, servi\u00e7os e agendamento pelo WhatsApp.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

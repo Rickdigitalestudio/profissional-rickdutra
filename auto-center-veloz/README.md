@@ -13,6 +13,20 @@
 
 🔗 **Site no ar:** https://rickdigitalestudio.github.io/profissional-rickdutra/auto-center-veloz/
 
+## 📱 Aplicativo Android
+
+O site também virou **aplicativo Android instalável** — o mesmo site
+premium embutido no app, que funciona offline e manda orçamentos e
+agendamentos direto para o WhatsApp da oficina.
+
+- **Código-fonte:** [`app-android/`](app-android/) — app nativo leve
+  (WebView), sem Gradle: compila com as ferramentas do Android SDK
+  (`aapt2` + `javac` + `d8` + `zipalign` + `apksigner`); veja
+  [`app-android/README.md`](app-android/README.md) e `build.sh`.
+- **Pacote:** `com.rickdigitalestudio.autocenterveloz` · **Versão:** 1.0
+- **APK:** `AutoCenterVeloz-v1.0.apk` (~2,6 MB, Android 8.0+) —
+  entregue junto com o app; o APK não fica versionado no repositório.
+
 ![Auto Center Veloz — esportivo vermelho em pista noturna, identidade racing em preto e vermelho](https://rickdigitalestudio.github.io/profissional-rickdutra/img/auto-center-veloz.svg)
 
 ---
