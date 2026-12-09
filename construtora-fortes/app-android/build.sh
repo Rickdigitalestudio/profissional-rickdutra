@@ -49,7 +49,7 @@ mkdir -p build/dex build/classes
 
 
 # 2. código (WebView que carrega o site)
-"$JAVA_HOME/bin/javac" -source 8 -target 8 \
+"$JAVA_HOME/bin/javac" -encoding UTF-8 -source 8 -target 8 \
   -bootclasspath "$ANDROID_JAR" \
   -d build/classes \
   "java/com/rickdigitalestudio/construtorafortes/MainActivity.java"
