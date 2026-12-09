@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#3A2010"/>
+<circle cx="256" cy="200" r="118" fill="#D9A441"/>
+<path d="M150 210 Q256 130 362 210 Q380 250 340 268 Q256 300 172 268 Q132 250 150 210Z" fill="#F2C14E"/>
+<path d="M190 210 Q256 170 322 210" stroke="#B57A35" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M205 245 Q256 215 307 245" stroke="#B57A35" stroke-width="12" fill="none" stroke-linecap="round"/>
+<text x="256" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#FFE9C9">Pão Quente</text>
+</svg>
