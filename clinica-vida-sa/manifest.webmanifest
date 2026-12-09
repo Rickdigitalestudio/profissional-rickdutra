@@ -1,0 +1,26 @@
+{
+  "background_color": "#0d9aa8",
+  "description": "Fisioterapia, Pilates e Reabilitação — agende sua avaliação gratuita.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Clínica Vida Sã — Fisioterapia e Pilates",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Vida Sã",
+  "start_url": "./index.html",
+  "theme_color": "#0d9aa8"
+}

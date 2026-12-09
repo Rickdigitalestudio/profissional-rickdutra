@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Clínica Vida Sã — Fisioterapia e Pilates, identidade em verde-água">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9aa8"/>
+      <stop offset=".55" stop-color="#0a7d8a"/>
+      <stop offset="1" stop-color="#0b3f47"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fe3d8"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".32" r=".6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="880" cy="260" rx="520" ry="300" fill="url(#glow)"/>
+  <g opacity=".14" stroke="#ffffff" stroke-width="2" fill="none">
+    <circle cx="880" cy="330" r="230"/><circle cx="880" cy="330" r="160"/><circle cx="880" cy="330" r="90"/>
+  </g>
+  <!-- folha -->
+  <g transform="translate(880 330)">
+    <path d="M0 -190 C-110 -90 -120 60 0 190 C120 60 110 -90 0 -190Z" fill="url(#leaf)" opacity=".95"/>
+    <path d="M0 -150 L0 170" stroke="#0a7d8a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M0 -60 L-58 -18 M0 -60 L58 -18 M0 30 L-52 66 M0 30 L52 66" stroke="#0a7d8a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- texto -->
+  <g font-family="Poppins, Arial, sans-serif" fill="#ffffff">
+    <text x="80" y="300" font-size="34" font-weight="600" letter-spacing="6" opacity=".9">CLÍNICA</text>
+    <text x="78" y="400" font-size="104" font-weight="800">Vida Sã</text>
+    <text x="82" y="470" font-size="36" font-weight="500" opacity=".95">Fisioterapia • Pilates • Reabilitação</text>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <rect x="80" y="530" width="330" height="62" rx="31" fill="#ffffff"/>
+    <text x="245" y="570" font-size="26" font-weight="700" fill="#0a7d8a" text-anchor="middle">Agendar Avaliação Grátis</text>
+    <text x="82" y="660" font-size="26" fill="#d9f2f0">500+ pacientes • 10+ anos • 4.9★</text>
+  </g>
+</svg>
