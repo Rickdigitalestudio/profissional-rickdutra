@@ -190,13 +190,26 @@ Tudo que é dado do bar está no próprio `index.html`, no `<script>` final:
 
 ## 📦 Status do APK
 
-<!-- Atualizar quando um APK for gerado e verificado -->
-- **APK:** ainda não gerado — só o projeto Android WebView está pronto
-  (nesta pasta, em `android/`). Motivo: a geração do APK exige Android
-  Studio / Gradle com JDK, que não faz parte da publicação do PWA no
-  GitHub Pages. Siga o passo a passo em “Gerar o APK” acima; depois de
-  gerar, verifique tamanho, pacote (`com.rickdigitalestudio.bardoze`) e
-  assinatura antes de distribuir.
+- **APK v1.0 gerado e verificado (09/12 01h47):** `BarDoZe-v1.0.apk`,
+  39.564 bytes, SHA256
+  `6f6bbac314f1d1d719194f390cc8578b0b479a2f8bb47de4c3fd864df733a72e`,
+  pacote `com.rickdigitalestudio.bardoze`, v1.0 (versionCode 1),
+  minSdk 24 / targetSdk 35, com o app completo embutido
+  (`assets/www/index.html`, 32.765 bytes — funciona offline).
+  Assinatura **DEBUG** (keystore compartilhado do Estúdio, alias
+  `androiddebugkey`, certificado CN=Estudio Rick Digital) — não é chave
+  de release da Play Store; apksigner v2/v3 OK, zipalign OK. Não testado
+  num aparelho real, só verificação estrutural.
+- **Como foi gerado:** o build pelo Gradle falhou neste ambiente
+  (o daemon do Gradle não consegue se comunicar no sandbox e, sem o
+  proxy, o plugin do Android não resolve). O APK foi gerado pelo
+  pipeline manual (aapt2 → javac → d8 → zipalign → apksigner), o mesmo
+  usado no CRM v1.3 e na Academia Força Total — script em
+  `~/workspace/bardoze-apk-build/build-manual.sh`.
+- **O APK binário NÃO está no GitHub:** o envio ao GitHub por aqui é só
+  em texto, então o `.apk` não cabe num push — ele é entregue como
+  arquivo ao usuário. Para gerar de novo, siga “Gerar o APK” acima
+  (Android Studio) ou o pipeline manual.
 - **PWA:** publicado e instalável pelo link do app no ar.
 
 ## ⚠️ Aviso
