@@ -1,5 +1,5 @@
 {
-  "ultima_indexacao": "2026-12-11T20:32:20",
+  "ultima_indexacao": "2026-12-12T01:18:10",
   "urls": 49,
   "resultado": {
     "https://api.indexnow.org/indexnow": {
@@ -13,7 +13,7 @@
     "https://api.bing.com/indexnow": {
       "ok": false,
       "status": 400,
-      "erro": "<h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>01F0cawAAAAAf"
+      "erro": "<h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>00qAcawAAAACO"
     }
   }
 }
