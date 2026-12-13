@@ -1,0 +1,61 @@
+/* Prévia ao vivo nos cards de projeto — Estúdio Rick Digital
+   Hover (desktop) / botão (mobile) mostra o site real em miniatura. */
+.cp-card{--cp-hue:42;position:relative;will-change:transform}
+.cp-card.cp-tilting{transition:box-shadow .35s ease,border-color .35s ease}
+.cp-card.cp-active{border-color:hsla(var(--cp-hue),85%,65%,.65)!important;
+  box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 42px hsla(var(--cp-hue),90%,60%,.28)!important}
+/* borda com gradiente animado */
+.cp-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:5;pointer-events:none;
+  background:conic-gradient(from var(--cp-ang,0deg),transparent 0 70%,hsla(var(--cp-hue),95%,68%,.95) 85%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s ease}
+.cp-card.cp-active::before{opacity:1;animation:cp-spin 2.6s linear infinite}
+@property --cp-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes cp-spin{to{--cp-ang:360deg}}
+/* mídia / moldura de navegador */
+.cp-media{position:relative;overflow:hidden}
+.cp-frame{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:#0d0d12;
+  opacity:0;transform:scale(1.06);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cp-card.cp-loaded .cp-frame{opacity:1;transform:scale(1)}
+.cp-chrome{flex:0 0 26px;display:flex;align-items:center;gap:6px;padding:0 10px;
+  background:linear-gradient(180deg,#26262e,#1a1a21);border-bottom:1px solid rgba(255,255,255,.08)}
+.cp-chrome i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.cp-chrome i:nth-child(1){background:#ff5f57}.cp-chrome i:nth-child(2){background:#febc2e}.cp-chrome i:nth-child(3){background:#28c840}
+.cp-url{margin-left:6px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:500 10.5px/18px system-ui,sans-serif;color:#c9c9d4;background:rgba(255,255,255,.07);
+  border-radius:6px;padding:0 8px}
+.cp-viewport{position:relative;flex:1;overflow:hidden;background:#111}
+.cp-viewport iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;pointer-events:none;
+  transform-origin:0 0;background:#fff}
+.cp-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;
+  color:#e8e8f0;font:600 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  background:linear-gradient(110deg,#14141b 30%,#23232f 50%,#14141b 70%);background-size:200% 100%;
+  animation:cp-shimmer 1.2s linear infinite;transition:opacity .3s}
+.cp-card.cp-loaded .cp-loading{opacity:0}
+@keyframes cp-shimmer{to{background-position:-200% 0}}
+/* brilho que segue o mouse */
+.cp-shine{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),hsla(var(--cp-hue),95%,75%,.22),transparent 55%)}
+.cp-card.cp-active .cp-shine{opacity:1}
+/* selo prévia ao vivo */
+.cp-live{position:absolute;left:10px;bottom:10px;z-index:7;pointer-events:none;
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:rgba(10,10,14,.78);border:1px solid hsla(var(--cp-hue),90%,65%,.6);backdrop-filter:blur(6px);
+  color:#fff;font:700 10px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  opacity:0;transform:translateY(8px);transition:.35s ease}
+.cp-live b{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:cp-pulse 1.4s ease-in-out infinite}
+.cp-card.cp-loaded .cp-live{opacity:1;transform:none}
+@keyframes cp-pulse{50%{opacity:.35;transform:scale(.75)}}
+/* título desliza no hover */
+.cp-card .proj-info,.cp-card .work-info,.cp-card .pj-body{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cp-card.cp-active .proj-info,.cp-card.cp-active .work-info{transform:translateY(-3px)}
+/* botão mobile */
+.cp-btn{display:none;position:absolute;right:10px;bottom:10px;z-index:8;border:1px solid rgba(255,255,255,.35);
+  background:rgba(10,10,14,.8);color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;
+  font:700 11px system-ui,sans-serif;letter-spacing:.05em;backdrop-filter:blur(6px)}
+.cp-btn:active{transform:scale(.96)}
+@media (hover:none),(pointer:coarse){.cp-btn{display:inline-flex;align-items:center;gap:6px}
+  .cp-card.cp-loaded .cp-btn{background:hsla(var(--cp-hue),85%,45%,.9)}}
+@media (prefers-reduced-motion:reduce){
+  .cp-frame,.cp-live,.cp-shine,.cp-card::before{transition:none;animation:none}
+  .cp-frame{transform:none}.cp-loading{animation:none}.cp-live b{animation:none}}
