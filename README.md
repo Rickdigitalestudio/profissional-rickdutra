@@ -5,6 +5,8 @@ Site estático (HTML + CSS + JavaScript puro), hospedado no GitHub Pages.
 
 🔗 **Site no ar:** <https://rickdigitalestudio.github.io/profissional-rickdutra/>
 
+> 🆕 **Atualizado em 13/12/2026:** a **Barbearia Gui Leiros** foi refeita como diorama 3D 360° com câmera guiada pelo scroll (arraste para girar, role para explorar), tour automático, hotspots e mapa do endereço completo — <https://rickdigitalestudio.github.io/barbearia-gui-leiros/> · case em `case-barbearia-gui-leiros.html`.
+
 ---
 
 ## 📁 O que tem aqui
@@ -12,7 +14,7 @@ Site estático (HTML + CSS + JavaScript puro), hospedado no GitHub Pages.
 | Pasta/arquivo | Para que serve |
 |---|---|
 | `index.html` | Home: hero, prova social, resultados, cases, FAQ e CTA |
-| `projetos.html` | Todos os 15 projetos, com filtro por tipo |
+| `projetos.html` | Os projetos publicados (52 sites no ar), com filtro por tipo |
 | `cases.html` + `case-*.html` | Case studies (problema → solução → resultado) |
 | `sobre.html` | Perfil, formação e números |
 | `servicos-adicionais.html` | Serviços complementares |
