@@ -5,6 +5,8 @@ Site estático (HTML + CSS + JavaScript puro), hospedado no GitHub Pages.
 
 🔗 **Site no ar:** <https://rickdigitalestudio.github.io/profissional-rickdutra/>
 
+> 🆕 **Atualizado em 13/12/2026 (noite):** a **Casa Lago Arquitetura** também foi refeita como diorama 3D 360° de casa de lago ao entardecer, com câmera guiada pelo scroll, tour automático e hotspots — <https://rickdigitalestudio.github.io/casa-lago-arquitetura/>.
+>
 > 🆕 **Atualizado em 13/12/2026:** a **Barbearia Gui Leiros** foi refeita como diorama 3D 360° com câmera guiada pelo scroll (arraste para girar, role para explorar), tour automático, hotspots e mapa do endereço completo — <https://rickdigitalestudio.github.io/barbearia-gui-leiros/> · case em `case-barbearia-gui-leiros.html`.
 
 ---
