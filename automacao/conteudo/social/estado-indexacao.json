@@ -1,19 +1,19 @@
 {
-  "ultima_indexacao": "2026-12-14T04:04:03",
-  "urls": 73,
+  "ultima_indexacao": "2026-12-14T11:59:39",
+  "urls": 74,
   "resultado": {
     "https://api.indexnow.org/indexnow": {
       "ok": true,
       "status": 200
     },
     "https://yandex.com/indexnow": {
-      "ok": false,
-      "erro": "Remote end closed connection without response"
+      "ok": true,
+      "status": 200
     },
     "https://api.bing.com/indexnow": {
       "ok": false,
       "status": 400,
-      "erro": "<h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0s2ofawAAAADc"
+      "erro": "<h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0K9ofawAAAACC"
     }
   }
 }
