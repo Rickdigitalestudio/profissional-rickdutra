@@ -101,3 +101,15 @@ python automacao\migrar_dominio.py https://rickdigital.com.br
 ---
 
 © 2026 Estúdio Rick Digital — Henrique Luiz Dutra. Todos os direitos reservados.
+
+## Atualização 15/12/2026 — 17 sites em 3D 360° + cursos
+
+Lotes 1 e 2 do portfólio transformados em sites 3D 360° com scroll (diorama em corte, câmera guiada pelo scroll, hotspots e Tour 3D), divulgados na home em "Novidades · Sites 3D 360°": Construtora Fortes, Clínica Vida Sã, Academia Força Total, Bar do Zé, Auto Center Veloz, Pousada do Adão, Nepofit Performance, CrescerBem, ArenaPlay, Essência Serena Beleza, Brilho Eterno Joias, Oferta Boa Marketplace, Morada Horizonte Imóveis, Lar Vivo Casa Inteligente, Prisma Habitat Arquitetura, Veloce Coleção Autos e MediPainel Clínica.
+
+### Cursos (Hotmart)
+
+- Ebook Sites que Vendem — R$27 lançamento/R$47: https://pay.hotmart.com/S108866475N
+- Pack Lite 3 Sites Prontos — R$37: https://pay.hotmart.com/O108936790R
+- Pack 10 Sites Prontos — R$97: https://pay.hotmart.com/O108866571J
+- Escritório 3D — R$97 lançamento/R$147: https://pay.hotmart.com/K108936832I
+- Bundle Ebook + Pack + Escritório 3D — R$197: https://pay.hotmart.com/Q108936862L
