@@ -180,9 +180,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Google AdSense (gratis): apos aprovacao, descomente a linha abaixo e troque ca-pub-SEU-ID pelo seu ID
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-SEU-ID" crossorigin="anonymous"></script>
-    -->
 <link rel="manifest" href="manifest.webmanifest">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -197,6 +194,12 @@
       body{position:relative}
       body > .header{z-index:60}body > main,body > footer{position:relative;z-index:1}
       .hero-keywords{color:var(--champagne);font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:14px}
+
+      .sticky-modelo{display:none}
+      @media (max-width:768px){
+        body{padding-bottom:76px}
+        .sticky-modelo{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:16px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(219,39,119,.35);box-sizing:border-box;max-width:calc(100vw - 24px)}
+      }
     </style>
 <link rel="stylesheet" href="css/card-preview.css?v=1">
 </head>
@@ -218,7 +221,7 @@
     <header class="header">
         <nav class="nav-container">
             <a class="logo" href="#inicio"><img class="brand-logo" src="img/logo-rd.svg" alt="Estúdio Rick Digital" width="38" height="38"><span class="brand-name">ESTÚDIO <b>RICK DIGITAL</b></span></a>
-            <ul class="nav-menu"><li><a href="#trabalhos">Trabalhos</a></li><li><a href="cases.html">Cases</a></li><li><a href="servicos-adicionais.html">Serviços</a></li><li><a href="tecnologias.html">Tecnologias</a></li><li><a href="orcamento.html">Orçamento</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul>
+            <ul class="nav-menu"><li><a href="#precos">Preços</a></li><li><a href="#trabalhos">Trabalhos</a></li><li><a href="cases.html">Cases</a></li><li><a href="servicos-adicionais.html">Serviços</a></li><li><a href="tecnologias.html">Tecnologias</a></li><li><a href="orcamento.html">Orçamento</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul>
             <div class="nav-right">
                 <a href="https://wa.me/5511989426415?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="talk-btn">Vamos conversar <i class="fa-solid fa-arrow-right"></i></a>
                 <div class="menu-toggle"><i class="fas fa-bars"></i></div>
@@ -231,19 +234,20 @@
         <section id="inicio" class="hero hero-3d">
             <div class="hero-grid">
                 <div class="hero-left" data-hero-parallax>
-                    <span class="eyebrow reveal-text">Estúdio Rick Digital · Sites para pequenos negócios em São Paulo</span>
-                    <h1 class="title-3d"><span class="line">SITES QUE</span><br><span class="line">VENDEM</span></h1>
-                    <p class="hero-keywords">Criação de sites profissionais · São Paulo e todo o Brasil</p>
-                    <p class="hero-sub">Crio fanpages que convertem, landing pages de alta conversão e lojas 3D — do layout ao código, com HTML, CSS e JavaScript. Do briefing ao site no ar, com prazo fechado por escrito.</p>
+                    <span class="eyebrow reveal-text">Estúdio Rick Digital · Sites que Vendem · São Paulo e todo o Brasil</span>
+                    <h1 class="title-3d" style="font-size:clamp(2.1rem,6.5vw,4.6rem);line-height:1.08;overflow-wrap:break-word"><span class="line">Seu negócio no Google,</span><br><span class="line">vendendo pelo WhatsApp</span></h1>
+                    <p class="hero-keywords">Fanpage · Landing page · Site institucional · Loja 3D</p>
+                    <p class="hero-sub">Eu crio o site do seu negócio com <b>preço fechado e prazo por escrito</b>. Antes de pagar qualquer coisa, você vê um <b>modelo grátis</b> com a cara do seu negócio — se gostar, a gente fecha; se não gostar, você não paga nada.</p>
                     <div class="hero-actions">
-                        <a href="projetos.html" class="btn-light magnetic" data-magnetic>Ver meu trabalho <i class="fa-solid fa-arrow-right"></i></a>
-                        <a href="orcamento.html" class="btn-line magnetic" data-magnetic><i class="fa-solid fa-bolt"></i> Pedir orçamento</a>
-                        <a href="cv-henrique-dutra.pdf" target="_blank" rel="noopener" class="btn-line magnetic" data-magnetic><i class="fa-solid fa-file-arrow-down"></i> Ver currículo</a>
+                        <a href="https://wa.me/5511989426415?text=Ol%C3%A1%2C%20Rick%21%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20meu%20MODELO%20GR%C3%81TIS.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" class="btn-light magnetic" data-magnetic onclick="window.gtag&&gtag('event','click_whatsapp',{origem:'hero_modelo_gratis'})"><i class="fab fa-whatsapp"></i> Quero meu modelo grátis</a>
+                        <a href="#precos" class="btn-line magnetic" data-magnetic><i class="fa-solid fa-tag"></i> Ver preços</a>
+                        <a href="projetos.html" class="btn-line magnetic" data-magnetic>Ver projetos <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="hero-trust">
                         <div><i class="fa-solid fa-clock"></i><span>Resposta em <b>até 24h</b></span></div>
                         <div><i class="fa-solid fa-rotate"></i><span><b>2 revisões</b> inclusas</span></div>
                         <div><i class="fa-solid fa-circle-check"></i><span><b>52</b> projetos no ar</span></div>
+                        <div><i class="fa-solid fa-tag"></i><span>A partir de <b>R$ 497</b> · 50% de entrada no Pix</span></div>
                     </div>
                     <div class="hero-badges">
                         <span class="badge-3d">● Disponível para freelance</span>
@@ -283,6 +287,44 @@
             <div><i class="fa-solid fa-boxes-stacked"></i><strong>73</strong><span>Produtos numa loja 3D</span></div>
             <div><i class="fa-solid fa-code-branch"></i><strong>70</strong><span>Repositórios no GitHub</span></div>
             <div><i class="fa-solid fa-mobile-screen"></i><strong>100%</strong><span>Layouts responsivos</span></div>
+        </section>
+
+
+        <!-- PREÇOS CEDO (fase 1) -->
+        <section id="precos" class="reveal in" style="padding:44px 20px;max-width:1180px;margin:0 auto">
+            <span class="eyebrow">Preços fechados</span>
+            <h2>Quanto custa um site que vende? Preço na tela, sem surpresa.</h2>
+            <p style="max-width:760px;color:var(--muted,#b8b3aa)">Você vê um <b>modelo grátis</b> antes de pagar. Fechando, é <b>50% de entrada no Pix e 50% na entrega</b>, com prazo por escrito.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:22px">
+                <article style="background:rgba(10,10,18,.88);border:1px solid rgba(168,85,247,.45);border-radius:18px;padding:22px;box-shadow:0 0 24px rgba(168,85,247,.12)">
+                    <h3 style="margin:0 0 8px;font-family:Oswald,sans-serif;letter-spacing:.04em">Fanpage que vende</h3>
+                    <p style="margin:0 0 6px;font-size:1.9rem;font-weight:800;color:#f5c542">R$ 497</p>
+                    <p style="margin:0 0 16px;color:var(--muted,#b8b3aa)">Página direta pra campanha e WhatsApp. 50% de entrada no Pix, 50% na entrega.</p>
+                    <a href="https://wa.me/5511989426415?text=Ol%C3%A1%2C%20Rick%21%20Vim%20pelo%20portf%C3%B3lio%2C%20vi%20o%20pre%C3%A7o%20de%20Fanpage%20%28R%24%20497%29%20e%20quero%20meu%20MODELO%20GR%C3%81TIS%20primeiro.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" class="btn-light" style="display:inline-flex" onclick="window.gtag&&gtag('event','click_whatsapp',{origem:'preco_Fanpage'})"><i class="fab fa-whatsapp"></i> Modelo grátis</a>
+                    <a href="fanpage-que-vende.html" style="display:inline-flex;margin-left:10px;color:#e9d5ff;text-decoration:underline">Detalhes</a>
+                </article>
+                <article style="background:rgba(10,10,18,.88);border:1px solid rgba(168,85,247,.45);border-radius:18px;padding:22px;box-shadow:0 0 24px rgba(168,85,247,.12)">
+                    <h3 style="margin:0 0 8px;font-family:Oswald,sans-serif;letter-spacing:.04em">Landing page</h3>
+                    <p style="margin:0 0 6px;font-size:1.9rem;font-weight:800;color:#f5c542">R$ 697</p>
+                    <p style="margin:0 0 16px;color:var(--muted,#b8b3aa)">Uma página, um objetivo: gerar contato. 50% de entrada no Pix, 50% na entrega.</p>
+                    <a href="https://wa.me/5511989426415?text=Ol%C3%A1%2C%20Rick%21%20Vim%20pelo%20portf%C3%B3lio%2C%20vi%20o%20pre%C3%A7o%20de%20Landing%20page%20%28R%24%20697%29%20e%20quero%20meu%20MODELO%20GR%C3%81TIS%20primeiro.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" class="btn-light" style="display:inline-flex" onclick="window.gtag&&gtag('event','click_whatsapp',{origem:'preco_Landing page'})"><i class="fab fa-whatsapp"></i> Modelo grátis</a>
+                    <a href="landing-page-que-converte.html" style="display:inline-flex;margin-left:10px;color:#e9d5ff;text-decoration:underline">Detalhes</a>
+                </article>
+                <article style="background:rgba(10,10,18,.88);border:1px solid rgba(168,85,247,.45);border-radius:18px;padding:22px;box-shadow:0 0 24px rgba(168,85,247,.12)">
+                    <h3 style="margin:0 0 8px;font-family:Oswald,sans-serif;letter-spacing:.04em">Site institucional</h3>
+                    <p style="margin:0 0 6px;font-size:1.9rem;font-weight:800;color:#f5c542">R$ 997</p>
+                    <p style="margin:0 0 16px;color:var(--muted,#b8b3aa)">Site completo que passa credibilidade. 50% de entrada no Pix, 50% na entrega.</p>
+                    <a href="https://wa.me/5511989426415?text=Ol%C3%A1%2C%20Rick%21%20Vim%20pelo%20portf%C3%B3lio%2C%20vi%20o%20pre%C3%A7o%20de%20Site%20institucional%20%28R%24%20997%29%20e%20quero%20meu%20MODELO%20GR%C3%81TIS%20primeiro.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" class="btn-light" style="display:inline-flex" onclick="window.gtag&&gtag('event','click_whatsapp',{origem:'preco_Site institucional'})"><i class="fab fa-whatsapp"></i> Modelo grátis</a>
+                    <a href="criacao-de-sites-profissionais.html" style="display:inline-flex;margin-left:10px;color:#e9d5ff;text-decoration:underline">Detalhes</a>
+                </article>
+                <article style="background:rgba(10,10,18,.88);border:1px solid rgba(168,85,247,.45);border-radius:18px;padding:22px;box-shadow:0 0 24px rgba(168,85,247,.12)">
+                    <h3 style="margin:0 0 8px;font-family:Oswald,sans-serif;letter-spacing:.04em">Loja 3D</h3>
+                    <p style="margin:0 0 6px;font-size:1.9rem;font-weight:800;color:#f5c542">R$ 2.497</p>
+                    <p style="margin:0 0 16px;color:var(--muted,#b8b3aa)">Loja completa com experiência 3D. 50% de entrada no Pix, 50% na entrega.</p>
+                    <a href="https://wa.me/5511989426415?text=Ol%C3%A1%2C%20Rick%21%20Vim%20pelo%20portf%C3%B3lio%2C%20vi%20o%20pre%C3%A7o%20de%20Loja%203D%20%28R%24%202.497%29%20e%20quero%20meu%20MODELO%20GR%C3%81TIS%20primeiro.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" class="btn-light" style="display:inline-flex" onclick="window.gtag&&gtag('event','click_whatsapp',{origem:'preco_Loja 3D'})"><i class="fab fa-whatsapp"></i> Modelo grátis</a>
+                    <a href="loja-virtual-completa.html" style="display:inline-flex;margin-left:10px;color:#e9d5ff;text-decoration:underline">Detalhes</a>
+                </article>
+                </div>
         </section>
 
         <!-- CTA-DIARIA-START -->
@@ -1076,10 +1118,6 @@
                 </article>
             </div>
             <p class="todos-note">Gostou de algum estilo? Clique em <b>“Quero um assim”</b> no card e receba um orçamento parecido no WhatsApp — ou veja o <b>case completo</b> dos destaques.</p>
-            <!-- Bloco de anuncio AdSense (descomente apos aprovacao e troque os IDs pelos seus)
-            <ins class="adsbygoogle" style="display:block;margin-top:18px" data-ad-client="ca-pub-SEU-ID" data-ad-slot="SEU-SLOT" data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-            -->
         </section>
 
         
@@ -1306,5 +1344,6 @@
     }
     </script>
 <script src="js/card-preview.js?v=1" defer></script>
+<a class="sticky-modelo" href="https://wa.me/5511989426415?text=Ol%C3%A1%2C%20Rick%21%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20meu%20MODELO%20GR%C3%81TIS.%20Meu%20neg%C3%B3cio%20%C3%A9%3A%20" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','click_whatsapp',{origem:'sticky_mobile'})"><i class="fab fa-whatsapp"></i> Quero meu modelo grátis</a>
 </body>
 </html>
